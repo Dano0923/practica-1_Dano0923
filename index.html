@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071522">
+<title>PalletRA 6 · QR central | Estación de Paletizado SMC</title>
+<style>
+:root{color-scheme:dark;--bg:#071522;--panel:#0c2335;--line:#274b64;--txt:#eff9ff;--muted:#9ec0d0;--blue:#0a7bff;--green:#14b986;--amber:#f4b768;--danger:#ff8a80;font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:#06131f;color:var(--txt)}button,input,textarea,select{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #78ddff;outline-offset:2px}
+.topbar{position:fixed;left:0;right:0;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:linear-gradient(#04111ece,#04111e8c 72%,transparent);pointer-events:none}
+.brand,.badge,.topActions{pointer-events:auto}.brand{display:flex;align-items:center;gap:8px;background:#041726d8;border:1px solid #1f4f67;border-radius:12px;padding:8px 10px;backdrop-filter:blur(8px)}
+.brand strong{display:block;font-size:15px}.brand small{display:block;font-size:10px;color:var(--muted)}
+.topActions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.btn{border:1px solid #2f647f;background:#0d2840ea;color:#eefaff;border-radius:12px;padding:10px 11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;box-shadow:0 6px 18px #0006;backdrop-filter:blur(8px)}.btn.primary{background:linear-gradient(120deg,#0a72ff,#0057cf)}.btn.small{min-height:36px;padding:8px 10px;font-size:12px}.btn.ok{background:#0d624d}.btn.warn{background:#3c2818;border-color:#916339}
+.statusPill{position:fixed;top:calc(env(safe-area-inset-top) + 72px);left:50%;transform:translateX(-50%);z-index:35;max-width:min(92vw,560px);background:#082638d9;border:1px solid #245673;border-radius:13px;padding:8px 12px;color:#d5eff9;font-size:12px;text-align:center;backdrop-filter:blur(9px)}
+.viewer{position:fixed;inset:0;background:#000;overflow:hidden}.viewer video,.viewer img.refimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}.viewer img.refimg{display:none}
+.overlay{position:absolute;inset:0;pointer-events:none}.pins{position:absolute;inset:0;pointer-events:none}.pin{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:999px;border:1.5px solid #d6f7ff;background:#0b76f2;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:900;box-shadow:0 0 0 2px #07a7ff50,0 0 10px #00bbff80;pointer-events:auto}.pin.done{background:#0e8a68;border-color:#c5ffe9}.pin.active{background:#fff;color:#0562c3}.pin.hidden{display:none}
+.bottomDock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px max(10px,env(safe-area-inset-left)) calc(env(safe-area-inset-bottom) + 10px);background:linear-gradient(transparent,#04111e99 18%,#04111ee8 55%,#04111ef7)}
+.steps{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}.steps::-webkit-scrollbar{display:none}.stepBtn{flex:0 0 36px;height:36px;border-radius:11px;border:1px solid #35627d;background:#0a273be3;color:#fff;font-weight:900}.stepBtn.active{background:#0a7dff}.stepBtn.done{background:#0f7359}
+.currentCard{background:#081b2be8;border:1px solid #2c5a73;border-radius:16px;padding:12px;backdrop-filter:blur(10px);box-shadow:0 10px 28px #0009}
+.currentTop{display:flex;align-items:center;justify-content:space-between;gap:10px}.currentTitle{font-size:15px;font-weight:900;line-height:1.2}.currentSub{font-size:11px;color:#b6d9ea}.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:10px}.act{min-height:38px;border-radius:10px;border:1px solid #3c6478;background:#122c3e;color:#e5f4fb;font-size:12px;font-weight:800}.act.ok{background:#0b5b46;border-color:#1adaa1}.act.inc{background:#5c3924;border-color:#ffbf77}.act.na{background:#213f58;border-color:#76c0ea}
+.note{width:100%;margin-top:8px;min-height:56px;padding:10px;border-radius:10px;border:1px solid #355f77;background:#071a2a;color:#fff}
+.toolbar2{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.drawer{position:fixed;inset:auto 0 0;z-index:55;max-height:76dvh;overflow:auto;background:#0a2032;border-top-left-radius:18px;border-top-right-radius:18px;border:1px solid #2a5b75;box-shadow:0 -12px 40px #000d;padding:12px max(12px,env(safe-area-inset-left)) calc(env(safe-area-inset-bottom) + 14px);display:none}.drawer.open{display:block}.drawer h3{margin:4px 0 10px;font-size:18px}.check{border:1px solid #2c546d;border-radius:12px;background:#0b1e2e;padding:10px;margin:10px 0}.check p{margin:0 0 8px;font-size:13px}.statusRow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.statusRow button{min-height:34px;border-radius:8px;border:1px solid #3b6478;background:#173249;color:#e5f4fb;font-weight:800;font-size:11px}.statusRow button.sel-ok{background:#0b5b46;border-color:#1adaa1}.statusRow button.sel-incidencia{background:#5c3924;border-color:#ffbf77}.statusRow button.sel-na{background:#213f58;border-color:#76c0ea}
+.ot{position:fixed;inset:0;z-index:70;background:#061320f4;overflow:auto;padding:14px max(14px,env(safe-area-inset-left)) calc(env(safe-area-inset-bottom) + 20px);display:none}.ot.open{display:block}.otCard{max-width:860px;margin:0 auto;background:#0b2235;border:1px solid #2f607b;border-radius:18px;padding:14px}.otGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.otGrid textarea{grid-column:1/-1}.field{display:grid;gap:5px;font-size:12px;color:#cde6f2}.field input,.field textarea,.field select{padding:10px 12px;border-radius:10px;border:1px solid #355f77;background:#071a2a;color:#fff}.otButtons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.helper{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 180px);z-index:34;display:flex;flex-direction:column;gap:7px}.helper .btn{padding:9px 10px;min-height:38px}
+.refFrame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(50vw,220px);aspect-ratio:1;border:2px dashed #84e2ff70;border-radius:14px;box-shadow:0 0 0 9999px #00111b26 inset;display:none}.refFrame.on{display:block}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 120px);transform:translateX(-50%);z-index:90;padding:10px 12px;border-radius:12px;background:#072130f0;border:1px solid #2d5d74;color:#f3fbff;box-shadow:0 10px 30px #0009;display:none}.toast.show{display:block}
+@media (min-width:900px){.topbar{padding-left:18px;padding-right:18px}.bottomDock{left:auto;right:12px;max-width:420px;padding-bottom:12px;background:none}.currentCard{background:#071b2de8}.helper{right:18px;bottom:160px}}
+</style>
+</head>
+<body>
+<div class="viewer" id="viewer">
+  <video id="video" autoplay playsinline muted></video>
+  <img id="refimg" class="refimg" src="VISTA_8_COMPONENTES.jpg" alt="Vista guía">
+  <div class="overlay">
+    <div class="pins" id="pins"></div>
+    <div class="refFrame" id="refFrame"></div>
+  </div>
+</div>
+<div class="topbar">
+  <div class="brand"><div>📦</div><div><strong>PalletRA 6</strong><small>QR central + seguimiento visual</small></div></div>
+  <div class="topActions">
+    <button class="btn small primary" id="camBtn">📷 Cámara</button>
+    <button class="btn small" id="qrBtn">◫ QR centro</button>
+    <button class="btn small" id="modeBtn">◎ Solo actual</button>
+    <button class="btn small" id="otBtn">OT</button>
+  </div>
+</div>
+<div class="statusPill" id="statusPill">Abre la cámara. Si colocas el QR de referencia en el centro de la estación, el anclaje será más estable.</div>
+<div class="helper">
+  <button class="btn small" id="guideBtn">▣ Foto guía</button>
+  <button class="btn small" id="realignBtn">🎯 Reajustar</button>
+</div>
+<div class="bottomDock">
+  <div class="steps" id="steps"></div>
+  <div class="currentCard">
+    <div class="currentTop"><div><div class="currentTitle" id="currentTitle"></div><div class="currentSub" id="currentSub"></div></div><div id="progressTxt" class="currentSub"></div></div>
+    <div class="actions"><button class="act ok" id="markOk">Conforme</button><button class="act inc" id="markInc">Incidencia</button><button class="act na" id="markNa">No aplica</button></div>
+    <textarea class="note" id="note" placeholder="Anota lo que vas haciendo o la incidencia..."></textarea>
+    <div class="toolbar2">
+      <button class="btn small" id="prevBtn">← Anterior</button>
+      <button class="btn small" id="nextBtn">Siguiente →</button>
+      <button class="btn small ok" id="doneBtn">✓ Terminar paso</button>
+      <button class="btn small warn" id="helpBtn">Ayuda</button>
+    </div>
+  </div>
+</div>
+<div class="drawer" id="drawer"></div>
+<div class="ot" id="ot">
+  <div class="otCard">
+    <h2 style="margin:0 0 10px">Orden de trabajo · Estación de paletizado</h2>
+    <div class="otGrid">
+      <label class="field">Técnico<input id="otTecnico" placeholder="Nombre del técnico"></label>
+      <label class="field">Fecha<input id="otFecha" type="date"></label>
+      <label class="field">Estado<select id="otEstado"><option>Pendiente cierre</option><option>Resuelta</option><option>Requiere seguimiento</option></select></label>
+      <label class="field">Tiempo (min)<input id="otTiempo" placeholder="0"></label>
+      <label class="field">Avería / síntoma<textarea id="otAveria" placeholder="Describe el fallo o el mantenimiento realizado"></textarea></label>
+      <label class="field">Intervención realizada<textarea id="otInterv" placeholder="Pasos realizados, ajustes, limpieza, comprobaciones..."></textarea></label>
+      <label class="field">Recambios / material<textarea id="otRec" placeholder="Recambios, conexiones, lubricantes, etc."></textarea></label>
+      <label class="field">Observaciones finales<textarea id="otObs" placeholder="Resultado final y observaciones"></textarea></label>
+    </div>
+    <div class="otButtons">
+      <button class="btn primary" id="saveOt">Guardar OT</button>
+      <button class="btn" id="downloadOt">Descargar JSON</button>
+      <button class="btn" id="printOt">Imprimir / PDF</button>
+      <button class="btn" id="closeOt">Cerrar</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const ZONES=[
+ {id:'seguridad',n:'Seguridad y panel de mando',short:'Seg.',x:.78,y:.78,checks:['Comprobar paro de emergencia y pulsadores.','Verificar selectores y arranque / paro.','Comprobar que no hay daños ni conexiones flojas.']},
+ {id:'plc',n:'PLC y cableado',short:'PLC',x:.70,y:.35,checks:['Comprobar alimentación del PLC.','Inspeccionar bornes y cableado.','Verificar indicadores y estado general.']},
+ {id:'neumatica',n:'Unidad neumática FRL',short:'FRL',x:.42,y:.56,checks:['Verificar presión de trabajo.','Comprobar vaso, filtro y fugas.','Revisar regulador y racores.']},
+ {id:'cabezal',n:'Cabezal vertical / útil',short:'Z',x:.50,y:.36,checks:['Comprobar vástago y topes.','Revisar sensor y fijaciones.','Verificar ventosa / útil final.']},
+ {id:'ejeX',n:'Eje lineal principal',short:'X',x:.60,y:.48,checks:['Revisar guía y tornillería.','Comprobar holguras o roces.','Limpiar zona de desplazamiento.']},
+ {id:'ejeY',n:'Carro y cadena portacables',short:'Y',x:.61,y:.30,checks:['Revisar cadena y paso de cables.','Verificar movimiento del carro.','Comprobar cables doblados o tensos.']},
+ {id:'bandeja',n:'Bandeja de palets / piezas',short:'Band.',x:.24,y:.67,checks:['Limpiar alojamientos.','Comprobar fijación y nivel.','Verificar que no haya piezas atascadas.']},
+ {id:'baliza',n:'Baliza / periféricos',short:'Bal.',x:.12,y:.71,checks:['Comprobar baliza y soporte.','Revisar cableado exterior.','Verificar periféricos próximos.']}
+];
+const QR_REF_TEXT='PALLETRA-SMC-REF-01';
+const QR_LOCAL={cx:0.52,cy:0.56,size:0.16}; // expected QR placement in full-view reference photo
+const state=JSON.parse(localStorage.getItem('palletra_v6_state')||'null')||{current:0,status:{},notes:{},done:{},ot:{}};
+let stream=null, scanning=null, videoMode=false, pinMode=localStorage.getItem('palletra_pin_mode_v6')||'actual', timerStart=Date.now(), lastQR=null, qrMode=false;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem('palletra_v6_state',JSON.stringify(state));}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2500)}
+function setStatus(msg){$('statusPill').textContent=msg}
+function doneCount(){return ZONES.filter(z=>state.done[z.id]).length}
+function current(){return ZONES[state.current]}
+function drawStepButtons(){const wrap=$('steps');wrap.innerHTML='';ZONES.forEach((z,i)=>{const b=document.createElement('button');b.className='stepBtn'+(i===state.current?' active':'')+(state.done[z.id]?' done':'');b.textContent=state.done[z.id]?'✓':(i+1);b.onclick=()=>{state.current=i;render();save()};wrap.appendChild(b);});}
+function renderPins(){const wrap=$('pins');wrap.innerHTML='';const coords=getPinCoords();coords.forEach((p,i)=>{if(pinMode==='actual'&&i!==state.current)return;const z=ZONES[i];const b=document.createElement('button');b.className='pin'+(i===state.current?' active':'')+(state.done[z.id]?' done':'');b.textContent=state.done[z.id]?'✓':(i+1);b.style.left=(p.x*100)+'%';b.style.top=(p.y*100)+'%';b.onclick=()=>{state.current=i;render();save()};wrap.appendChild(b);});}
+function getPinCoords(){
+ const base=ZONES.map(z=>({x:z.x,y:z.y}));
+ if(lastQR){
+   const qr=lastQR; const dx=qr.cx-QR_LOCAL.cx, dy=qr.cy-QR_LOCAL.cy; const s=qr.size/QR_LOCAL.size;
+   return base.map(p=>({x:qr.cx + (p.x-QR_LOCAL.cx)*s, y:qr.cy + (p.y-QR_LOCAL.cy)*s}));
+ }
+ return base;
+}
+function render(){drawStepButtons();renderPins();const z=current();$('currentTitle').textContent=(state.current+1)+'. '+z.n;$('currentSub').textContent=z.short+' · '+(state.done[z.id]?'Paso registrado':'Pendiente');$('progressTxt').textContent=doneCount()+'/8';$('note').value=state.notes[z.id]||''; $('modeBtn').textContent=pinMode==='todos'?'◉ Todos':'◎ Solo actual'; setStatus(videoMode?(lastQR?'QR detectado. Los puntos se recolocan tomando el QR como referencia.':'Cámara activa. Mejor seguimiento si el QR de referencia está visible en la estación.'):'Vista guía. Usa Cámara para trabajar en directo.');}
+async function startCamera(){ if(!navigator.mediaDevices?.getUserMedia||!isSecureContext){setStatus('La cámara requiere HTTPS. Sube la carpeta a Netlify y abre el enlace seguro.');return;} try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false}); const v=$('video'); v.srcObject=stream; await v.play(); videoMode=true; $('refimg').style.display='none'; $('camBtn').textContent='■ Parar'; render(); startScanning(); }catch(e){setStatus('No se pudo abrir la cámara: '+(e.message||e.name));}}
+function stopCamera(){if(scanning)clearInterval(scanning); scanning=null; if(stream){stream.getTracks().forEach(t=>t.stop()); stream=null;} videoMode=false; $('camBtn').textContent='📷 Cámara'; $('refimg').style.display='block'; render();}
+$('camBtn').onclick=()=>stream?stopCamera():startCamera(); $('guideBtn').onclick=()=>{ if(stream) stopCamera(); $('refimg').style.display='block'; setStatus('Vista guía activada.');};
+$('modeBtn').onclick=()=>{ pinMode=pinMode==='todos'?'actual':'todos'; localStorage.setItem('palletra_pin_mode_v6',pinMode); render();};
+$('qrBtn').onclick=()=>{ qrMode=!qrMode; $('refFrame').classList.toggle('on',qrMode); setStatus(qrMode?'Modo QR: coloca el QR de referencia aproximadamente en el centro de la estación y deja que la app lo vea.':'Modo QR desactivado.'); };
+$('realignBtn').onclick=()=>{ lastQR=null; render(); toast('Referencia QR borrada. Vuelve a mostrar el QR si quieres reajustar.'); };
+function startScanning(){ if(scanning) clearInterval(scanning); let detector = null; if('BarcodeDetector' in window){ try{ detector = new BarcodeDetector({formats:['qr_code']}); }catch(e){} }
+ const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d',{willReadFrequently:true});
+ scanning=setInterval(async()=>{ const v=$('video'); if(!v.videoWidth) return; const w=360,h=Math.round(w*v.videoHeight/v.videoWidth); canvas.width=w; canvas.height=h; ctx.drawImage(v,0,0,w,h);
+   if(detector){ try{ const res=await detector.detect(canvas); const hit=res.find(r=> (r.rawValue||'').includes(QR_REF_TEXT)); if(hit){ const pts=hit.cornerPoints||[]; if(pts.length>=4){ let xs=pts.map(p=>p.x), ys=pts.map(p=>p.y); let minx=Math.min(...xs), maxx=Math.max(...xs), miny=Math.min(...ys), maxy=Math.max(...ys); let cx=(minx+maxx)/2/w, cy=(miny+maxy)/2/h, size=Math.max(maxx-minx,maxy-miny)/Math.max(w,h); lastQR={cx,cy,size}; renderPins(); setStatus('✓ QR de referencia detectado. Los puntos se anclan desde ese QR.'); } } }catch(e){} }
+ }, 550);
+}
+$('markOk').onclick=()=>markCurrent('ok'); $('markInc').onclick=()=>markCurrent('incidencia'); $('markNa').onclick=()=>markCurrent('na');
+function markCurrent(kind){ const z=current(); state.status[z.id]=kind; if(kind==='ok') state.done[z.id]=true; save(); render(); toast('Paso marcado: '+kind); if(doneCount()===ZONES.length) openOT(true); }
+$('note').addEventListener('input',e=>{ state.notes[current().id]=e.target.value; save();});
+$('prevBtn').onclick=()=>{ if(state.current>0){ state.current--; render(); save(); }}; $('nextBtn').onclick=()=>{ if(state.current<ZONES.length-1){ state.current++; render(); save(); } else openOT(false);}; $('doneBtn').onclick=()=>{ state.done[current().id]=true; save(); render(); if(doneCount()===ZONES.length) openOT(true);}; $('helpBtn').onclick=()=>openDrawer();
+function openDrawer(){ const z=current(); const box=$('drawer'); box.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>'+ (state.current+1)+'. '+z.n +'</h3><button class="btn small" onclick="document.getElementById(\'drawer\').classList.remove(\'open\')">Cerrar</button></div>'+
+ '<div style="color:#cce3ef;font-size:13px">Comprobaciones del paso actual</div>'+
+ z.checks.map((c,i)=>'<div class="check"><p>'+(i+1)+'. '+c+'</p><div class="statusRow"><button onclick="selCheck('+state.current+','+i+',\'ok\')">Conforme</button><button onclick="selCheck('+state.current+','+i+',\'incidencia\')">Incidencia</button><button onclick="selCheck('+state.current+','+i+',\'na\')">No aplica</button></div></div>').join('');
+ box.classList.add('open'); }
+ window.selCheck=(zi,ci,val)=>{ const key=ZONES[zi].id+'_c'+ci; state.status[key]=val; save(); toast('Check '+(ci+1)+' → '+val); }
+ function openOT(auto){ const ot=$('ot'); ot.classList.add('open'); $('otFecha').value ||= new Date().toISOString().slice(0,10); $('otTiempo').value = Math.max(1,Math.round((Date.now()-timerStart)/60000)); if(auto){ $('otAveria').value ||= 'Mantenimiento guiado completado en estación de paletizado.'; $('otInterv').value ||= ZONES.map((z,i)=> (i+1)+'. '+z.n+' - '+(state.done[z.id]?'realizado':'no completado') + (state.notes[z.id]?' ('+state.notes[z.id]+')':'' )).join('\n'); }}
+ $('otBtn').onclick=()=>openOT(false); $('closeOt').onclick=()=>$('ot').classList.remove('open'); $('saveOt').onclick=()=>{ state.ot={ tecnico:$('otTecnico').value, fecha:$('otFecha').value, estado:$('otEstado').value, tiempo:$('otTiempo').value, averia:$('otAveria').value, interv:$('otInterv').value, rec:$('otRec').value, obs:$('otObs').value }; save(); toast('OT guardada'); };
+ $('downloadOt').onclick=()=>{ const data={ maquina:'Estación de paletizado SMC', estado:state}; const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='OT_estacion_paletizado.json'; a.click(); URL.revokeObjectURL(a.href); };
+ $('printOt').onclick=()=>window.print();
+ render(); $('otFecha').value = new Date().toISOString().slice(0,10);
+</script>
+</body>
+</html>
