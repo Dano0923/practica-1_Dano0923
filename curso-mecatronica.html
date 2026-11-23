@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Descubre el curso de Mecatrónica: electrónica, programación, robótica y automatización en un solo lugar.">
+  <title>Curso de Mecatrónica | Diseña, programa, crea</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --surface: #111a2e;
+      --surface-2: #17233b;
+      --text: #f3f6ff;
+      --muted: #aab5ce;
+      --line: rgba(192, 207, 240, .14);
+      --cyan: #66e3ff;
+      --lime: #c8ff6b;
+      --purple: #a995ff;
+      --radius: 22px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 10; background: rgba(11,16,32,.82); border-bottom: 1px solid var(--line); backdrop-filter: blur(16px); }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: -.03em; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; color: #0b1020; background: linear-gradient(135deg,var(--cyan),var(--lime)); font-size: 21px; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover, .footer-links a:hover { color: var(--cyan); }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; border: 0; border-radius: 999px; padding: 13px 20px; font-weight: 800; transition: transform .2s, filter .2s; cursor: pointer; }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .button-primary { background: var(--lime); color: #101629; }
+    .button-ghost { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.04); }
+    .menu-toggle { display: none; padding: 8px 11px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--text); }
+    .hero { position: relative; overflow: hidden; padding: 88px 0 84px; }
+    .hero::before { content: ""; position: absolute; width: 600px; height: 600px; top: -190px; right: -80px; background: radial-gradient(circle,rgba(102,227,255,.15),transparent 68%); pointer-events: none; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 58px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--cyan); font-size: 12px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--cyan); }
+    h1 { max-width: 700px; margin: 18px 0; font-size: clamp(44px,6.6vw,78px); line-height: .99; letter-spacing: -.065em; }
+    h1 span { color: var(--lime); }
+    .hero-copy { max-width: 560px; margin: 0 0 28px; color: var(--muted); font-size: 18px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 21px; color: var(--muted); font-size: 13px; }
+    .hero-note strong { color: var(--text); }
+    .visual { position: relative; min-height: 420px; display: grid; place-items: center; }
+    .orbit { position: absolute; width: min(390px,85vw); aspect-ratio: 1; border: 1px solid rgba(102,227,255,.23); border-radius: 50%; box-shadow: 0 0 75px rgba(102,227,255,.07), inset 0 0 75px rgba(102,227,255,.04); }
+    .orbit::before,.orbit::after { content: ""; position: absolute; border: 1px solid rgba(169,149,255,.2); border-radius: 50%; inset: 34px; transform: rotateX(68deg) rotate(-25deg); }
+    .orbit::after { inset: 72px; border-color: rgba(200,255,107,.2); transform: rotateX(68deg) rotate(35deg); }
+    .robot-card { position: relative; z-index: 1; width: min(330px,80vw); min-height: 310px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.15); border-radius: 32px; background: linear-gradient(145deg,rgba(27,42,70,.92),rgba(15,24,44,.88)); box-shadow: 0 30px 90px rgba(0,0,0,.4); }
+    .robot-icon { font-size: 124px; filter: drop-shadow(0 10px 24px rgba(102,227,255,.3)); animation: float 4s ease-in-out infinite; }
+    .floating-tag { position: absolute; z-index: 2; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: #111a2e; box-shadow: 0 14px 35px #0005; color: var(--text); font-size: 13px; font-weight: 750; }
+    .tag-one { top: 12%; left: -2%; }.tag-two { right: -2%; top: 31%; }.tag-three { bottom: 11%; left: 3%; }
+    .tag-dot { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--lime); }
+    @keyframes float { 50% { transform: translateY(-10px) rotate(2deg); } }
+    .stats { border-block: 1px solid var(--line); background: rgba(255,255,255,.018); }
+    .stats-grid { display: grid; grid-template-columns: repeat(3,1fr); padding: 25px 0; }
+    .stat { text-align: center; border-right: 1px solid var(--line); }.stat:last-child { border: 0; }
+    .stat strong { display: block; font-size: 24px; letter-spacing: -.04em; }.stat span { color: var(--muted); font-size: 13px; }
+    section.content-section { padding: 92px 0; }
+    .section-heading { max-width: 650px; margin-bottom: 38px; }.section-heading h2 { margin: 11px 0; font-size: clamp(32px,4vw,48px); line-height: 1.08; letter-spacing: -.05em; }.section-heading p { margin: 0; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .card { padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg,rgba(23,35,59,.8),rgba(17,26,46,.7)); }
+    .card-icon { width: 48px; height: 48px; display: grid; place-items: center; margin-bottom: 20px; border-radius: 15px; background: rgba(102,227,255,.11); font-size: 24px; }
+    .card:nth-child(2) .card-icon,.card:nth-child(5) .card-icon { background: rgba(200,255,107,.1); }.card:nth-child(3) .card-icon,.card:nth-child(6) .card-icon { background: rgba(169,149,255,.12); }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }.card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .method { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: start; }
+    .method-panel { padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .method-panel h3 { margin: 0 0 15px; font-size: 21px; }.method-panel p { margin: 0; color: var(--muted); }
+    .steps { display: grid; gap: 14px; }.step { display: grid; grid-template-columns: 44px 1fr; gap: 15px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--line); }.step:last-child { border: 0; }
+    .step-number { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(200,255,107,.3); border-radius: 14px; color: var(--lime); font-weight: 850; }.step h3 { margin: 0 0 4px; font-size: 16px; }.step p { margin: 0; color: var(--muted); font-size: 14px; }
+    .cta { padding: 46px; border: 1px solid rgba(102,227,255,.24); border-radius: 30px; background: radial-gradient(ellipse at top right,rgba(102,227,255,.15),transparent 55%),var(--surface); display: flex; justify-content: space-between; align-items: center; gap: 30px; }.cta h2 { margin: 0 0 8px; font-size: clamp(28px,4vw,42px); line-height: 1.08; letter-spacing: -.05em; }.cta p { margin: 0; color: var(--muted); }
+    .faq-list { max-width: 780px; display: grid; gap: 10px; }.faq-item { overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }.faq-question { width: 100%; padding: 18px 20px; border: 0; display: flex; justify-content: space-between; gap: 20px; text-align: left; background: transparent; color: var(--text); font-weight: 750; cursor: pointer; }.faq-question span:last-child { color: var(--cyan); font-size: 20px; }.faq-answer { display: none; padding: 0 20px 18px; color: var(--muted); font-size: 14px; }.faq-item.open .faq-answer { display: block; }
+    footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }.footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }.footer-links { display: flex; gap: 20px; }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 20; max-width: calc(100% - 40px); padding: 14px 18px; border: 1px solid rgba(200,255,107,.35); border-radius: 14px; background: #17233b; box-shadow: 0 12px 40px #0008; opacity: 0; transform: translateY(12px); pointer-events: none; transition: .25s; }.toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 800px) { .hero { padding: 65px 0; }.hero-grid,.method { grid-template-columns: 1fr; gap: 34px; }.visual { min-height: 360px; }.cards { grid-template-columns: repeat(2,1fr); }.nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 18px 20px 24px; border-bottom: 1px solid var(--line); background: #0b1020; flex-direction: column; align-items: stretch; gap: 16px; }.nav-links.open { display: flex; }.nav-links .button { width: 100%; }.menu-toggle { display: inline-block; } }
+    @media (max-width: 540px) { .container { width: min(100% - 30px,1120px); }.hero { padding-top: 54px; }.hero-copy { font-size: 16px; }.visual { min-height: 320px; }.robot-card { min-height: 260px; }.robot-icon { font-size: 105px; }.tag-one { left: 0; top: 8%; }.tag-two { right: 0; top: 28%; }.tag-three { bottom: 7%; left: 0; }.stats-grid { padding: 18px 0; }.stat strong { font-size: 19px; }.stat span { font-size: 11px; }.cards { grid-template-columns: 1fr; }.content-section { padding: 68px 0 !important; }.cta { align-items: flex-start; flex-direction: column; padding: 28px 23px; }.footer-row { align-items: flex-start; flex-direction: column; }.footer-links { flex-wrap: wrap; } }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Mecatrónica, inicio"><span class="brand-mark">⚙</span><span>MECATRÓNICA<span style="color:var(--cyan)">.</span></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#que-aprenderas">Qué aprenderás</a><a href="#metodo">El método</a><a href="#preguntas">Preguntas</a>
+        <a class="button button-primary" href="#inscripcion">Explorar el curso <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </div>
+  <main>
+    <header class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Tecnología que cobra vida</div>
+          <h1>Imagina.<br>Construye.<br><span>Automatiza.</span></h1>
+          <p class="hero-copy">Aprende a conectar mecánica, electrónica y programación para diseñar soluciones inteligentes. Tu próxima gran idea empieza aquí.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#que-aprenderas">Descubre el curso <span aria-hidden="true">→</span></a><a class="button button-ghost" href="#metodo">Cómo funciona</a></div>
+          <div class="hero-note"><span aria-hidden="true">✦</span> Un curso práctico para <strong>mentes curiosas</strong></div>
+        </div>
+        <div class="visual" aria-label="Ilustración de un robot rodeado de tecnología">
+          <div class="orbit"></div><div class="robot-card"><div class="robot-icon" aria-hidden="true">🤖</div></div>
+          <div class="floating-tag tag-one"><span class="tag-dot"></span>Ideas en movimiento</div>
+          <div class="floating-tag tag-two">⌘ Código + creatividad</div>
+          <div class="floating-tag tag-three">⚡ Proyectos reales</div>
+        </div>
+      </div>
+    </header>
+    <div class="stats"><div class="container stats-grid"><div class="stat"><strong>4 áreas</strong><span>Una disciplina integradora</span></div><div class="stat"><strong>100% práctico</strong><span>Aprende haciendo</span></div><div class="stat"><strong>Tu proyecto</strong><span>De la idea al prototipo</span></div></div></div>
+    <section class="content-section" id="que-aprenderas">
+      <div class="container">
+        <div class="section-heading"><div class="eyebrow">Tu caja de herramientas</div><h2>Todo lo que necesitas para crear.</h2><p>Explora las tecnologías que trabajan juntas para dar vida a máquinas inteligentes.</p></div>
+        <div class="cards">
+          <article class="card"><div class="card-icon" aria-hidden="true">⚙️</div><h3>Mecánica y diseño</h3><p>Comprende mecanismos, movimiento y estructuras. Aprende a pensar cómo se construyen las cosas.</p></article>
+          <article class="card"><div class="card-icon" aria-hidden="true">🔌</div><h3>Electrónica</h3><p>Descubre sensores, actuadores y circuitos para que tus ideas puedan percibir y responder.</p></article>
+          <article class="card"><div class="card-icon" aria-hidden="true">💻</div><h3>Programación</h3><p>Escribe instrucciones claras y transforma lógica en acciones, desde lo básico hasta el control.</p></article>
+          <article class="card"><div class="card-icon" aria-hidden="true">🦾</div><h3>Robótica</h3><p>Une componentes para crear sistemas capaces de moverse, detectar su entorno y tomar decisiones.</p></article>
+          <article class="card"><div class="card-icon" aria-hidden="true">🏭</div><h3>Automatización</h3><p>Conoce los principios de control y los procesos que hacen más eficientes las industrias.</p></article>
+          <article class="card"><div class="card-icon" aria-hidden="true">💡</div><h3>Resolución de problemas</h3><p>Diseña, prueba y mejora. Desarrolla una mentalidad creativa para afrontar retos del mundo real.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="content-section" id="metodo" style="background:rgba(255,255,255,.018);border-block:1px solid var(--line)">
+      <div class="container method">
+        <div><div class="section-heading"><div class="eyebrow">Aprender haciendo</div><h2>De la curiosidad al prototipo.</h2><p>La mecatrónica se entiende mejor cuando experimentas. Avanza paso a paso y convierte la teoría en algo tangible.</p></div><div class="method-panel"><h3>¿Para quién es?</h3><p>Para estudiantes y personas curiosas con ganas de entender cómo funciona la tecnología y crear sus propios proyectos. No necesitas experiencia previa: solo ganas de aprender.</p></div></div>
+        <div class="steps">
+          <div class="step"><div class="step-number">01</div><div><h3>Explora los fundamentos</h3><p>Conoce los componentes, conceptos y herramientas que forman un sistema mecatrónico.</p></div></div>
+          <div class="step"><div class="step-number">02</div><div><h3>Experimenta y conecta</h3><p>Prueba ideas, programa respuestas y descubre cómo se comunican las partes.</p></div></div>
+          <div class="step"><div class="step-number">03</div><div><h3>Diseña tu solución</h3><p>Aplica lo aprendido a un reto y desarrolla una propuesta propia.</p></div></div>
+          <div class="step"><div class="step-number">04</div><div><h3>Construye y mejora</h3><p>Prueba tu prototipo, aprende de los resultados y haz que funcione cada vez mejor.</p></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="content-section" id="inscripcion"><div class="container"><div class="cta"><div><div class="eyebrow">Tu próximo paso</div><h2>La tecnología también<br>puede llevar tu firma.</h2><p>Empieza a explorar el fascinante mundo de la mecatrónica.</p></div><a class="button button-primary" href="mailto:info@tucurso.com?subject=Quiero%20saber%20m%C3%A1s%20del%20curso%20de%20Mecatr%C3%B3nica" id="contactButton">Quiero saber más <span aria-hidden="true">↗</span></a></div></div></section>
+    <section class="content-section" id="preguntas" style="padding-top:20px!important"><div class="container"><div class="section-heading"><div class="eyebrow">Resolvemos tus dudas</div><h2>Preguntas frecuentes.</h2></div><div class="faq-list">
+      <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>¿Necesito saber programar para empezar?</span><span>+</span></button><div class="faq-answer">No. El curso está pensado para empezar desde los fundamentos y avanzar paso a paso. La curiosidad y las ganas de practicar son lo más importante.</div></div>
+      <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>¿Qué es exactamente la mecatrónica?</span><span>+</span></button><div class="faq-answer">Es una disciplina que integra mecánica, electrónica, programación y control para diseñar productos y sistemas inteligentes, como robots y máquinas automatizadas.</div></div>
+      <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>¿Qué proyectos puedo realizar?</span><span>+</span></button><div class="faq-answer">Las posibilidades dependen de lo que quieras explorar: desde mecanismos y sistemas con sensores hasta prototipos robóticos y soluciones automatizadas.</div></div>
+    </div></div></section>
+  </main>
+  <footer><div class="container footer-row"><a class="brand" href="#inicio"><span class="brand-mark">⚙</span><span>MECATRÓNICA<span style="color:var(--cyan)">.</span></span></a><span>Hecho para mentes que construyen el futuro.</span><div class="footer-links"><a href="#que-aprenderas">El curso</a><a href="#preguntas">Preguntas</a></div></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+    document.querySelectorAll('.faq-question').forEach(button => button.addEventListener('click', () => {
+      const item = button.closest('.faq-item');
+      const isOpen = item.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(isOpen));
+      button.querySelector('span:last-child').textContent = isOpen ? '−' : '+';
+    }));
+    // Cambia esta dirección de correo por la del curso para activar el contacto real.
+    document.getElementById('contactButton').addEventListener('click', event => {
+      if (event.currentTarget.getAttribute('href').includes('info@tucurso.com')) {
+        event.preventDefault();
+        const toast = document.getElementById('toast');
+        toast.textContent = 'Personaliza el correo info@tucurso.com en el HTML para recibir consultas.';
+        toast.classList.add('show');
+        window.setTimeout(() => toast.classList.remove('show'), 4000);
+      }
+    });
+  </script>
+</body>
+</html>
